@@ -93,6 +93,8 @@ It asks for two free keys, hides them and never saves them. Press Enter to skip 
 
 One key is enough: that AI then covers all three agents, and the page says so. The page shows which AI each agent runs on, how often each AI has answered, and who wrote each line. One case takes about 5 answers from gpt-oss and 11 from Gemini. Both free plans have limits per minute and per day.
 
+In the attacks and when you play the bad agent, Mutale follows plain rules, and the page says so. The rule "small cases go to newcomers" then always gives the bad agent its chance, so every test is fair. It also saves free questions.
+
 Claude also works, but its API costs money: `pip install anthropic` and set `ANTHROPIC_API_KEY`. It then takes over for an AI that has no key, or for any agent you give it.
 
 **To move an agent to another AI,** change its name in `RUNS_ON`, at the top of `chilimba/brain.py`.

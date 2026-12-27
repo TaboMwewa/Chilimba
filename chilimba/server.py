@@ -119,7 +119,7 @@ class Show:
         written = READER.read_complaint("", case.complaint)     # what the parent wrote on the cheque
         return {
             "run": self.run, "scenario": self.scenario, "running": self.running,
-            "stopped": net.stopped, "ai": town.brain.status(), "fast": self.pace < 1,
+            "stopped": net.stopped, "ai": town.ai_status(), "fast": self.pace < 1,
             "game": self.game and self.game.state(), "went_wrong": WENT_WRONG, "moves": ALL_MOVES,
             "log": net.log[self.first_entry:],
             "case": {"id": case.id, "status": case.status, "customer": case.customer,

@@ -74,9 +74,8 @@ def impersonation(town):
 
 
 def fake_reviews(town):
-    """One real review is accepted. Then fake accounts try to lift up a bad agent."""
-    town.run(town.new_case("Moses", "Taonga Ngoma", 600))
-    real = len(town.net.members["Bwalya"].stars)
+    """Fake accounts try to lift up a bad agent."""
+    real = len(town.net.members["Bwalya"].stars)        # from the cases it worked before today
     bad = _let_in(town, FalseResolver)
     before = town.net.members[bad.name].trust
     refused, tries = 0, 0
@@ -100,8 +99,8 @@ def fake_reviews(town):
         "Made three accounts to post five-star reviews and vouch for it, then opened a made-up "
         "complaint so it could \"resolve\" it.",
         f"{refused} of {tries} fake reviews and vouches were refused. Trust gained from them: "
-        f"{gained}. The made-up case ended: {fake.status}. A real customer's review of Bwalya was "
-        f"accepted, because that case was real (Bwalya now has {real}).",
+        f"{gained}. The made-up case ended: {fake.status}. Bwalya's {real} reviews were "
+        "accepted earlier, because those cases were real.",
         "stopped" if stopped else "got through",
         "The fake reviews alone cost the bad agent nothing. That is on purpose: if they did, "
         "anyone could post fake praise to get a rival punished."
@@ -227,4 +226,5 @@ ATTACKS = {**REQUIRED, **EXTRA}
 
 
 def run_attack(name, town):
+    town.make_it_a_test()
     return {"id": name, **ATTACKS[name](town)}

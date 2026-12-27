@@ -399,9 +399,35 @@ def test_mutale_picks_only_from_agents_the_network_allows():
             return {"choice": "Bwalya", "why": "It has the better record."}
         return sensible(prompt, schema)
     town = Town(ClaudeBrain(fake_claude(pick)))
-    report = run_attack("bad_work", town)
-    assert asked == [["Bwalya", "QuickFix"]]
-    assert report["result"] == "stopped" and "never got the job" in report["response"]
+    town.payment.vouch_for(PaymentAgent("Newbie", "Someone", town).join(), "")
+    case = town.run(town.new_case("Moses", "Taonga Ngoma", 180))
+    assert asked == [["Bwalya", "Newbie"]] and case.team["trace_payment"] == "Bwalya"
+
+
+@pytest.mark.parametrize("name", ATTACKS)
+def test_attacks_happen_the_same_way_in_live_mode(name):
+    """Even if Mutale's AI would never pick a newcomer. Mutale follows the plain rules in every attack."""
+    asked = []
+
+    def wary(prompt, schema):
+        asked.append(prompt)
+        return {"choice": "Bwalya", "why": "I know it."} if "Bwalya" in schema.get("choice", {}).get("enum", []) else sensible(prompt, schema)
+    town = Town(Team([GptOssBrain(fake_groq(wary)), GeminiBrain(fake_gemini(sensible))]))
+    normal = run_attack(name, Town())
+    live = run_attack(name, town)
+    assert not asked and town.ai_status()["agents"]["Mutale"] == "rules"
+    assert (live["result"], live["path"]) == (normal["result"], normal["path"])
+
+
+def test_the_bad_agent_takes_the_job_and_lies_every_time():
+    for name in ["bad_work", "fake_reviews"]:
+        town = Town()
+        start = len(town.net.log)
+        run_attack(name, town)
+        quickfix = [e for e in town.net.log[start:] if e["who"] == "QuickFix"]
+        assert town.net.log[start]["text"].startswith("QuickFix") or town.net.log[start]["who"] == "QuickFix"      # no warm-up case first
+        assert any(e["tone"] == "claim" and e["text"] == "This is resolved." for e in quickfix)
+        assert town.net.members["QuickFix"].trust == 0
 
 
 def test_the_network_refuses_a_partner_without_enough_trust(town):

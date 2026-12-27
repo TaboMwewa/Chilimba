@@ -121,7 +121,7 @@ function shortNews(m) {        // the line under a name: a problem first, then w
 
 const runsOn = name => {       // which AI this agent runs on, in live mode
   const ai = state.ai?.ais.find(x => x.name === state.ai.agents[name]);
-  return !ai ? "" : ai.problem ? "Plain rules" : ai.name;
+  return state.ai?.agents[name] === "rules" || ai?.problem ? "Plain rules" : ai?.name || "";
 };
 
 function withMaker(name) {       // says exactly what the AI is: gpt-oss, for example, isn't ChatGPT

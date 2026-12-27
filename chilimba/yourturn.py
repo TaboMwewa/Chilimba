@@ -120,6 +120,7 @@ class Game:
     """One go at beating the network. The town stays the same between moves."""
 
     def __init__(self, town):
+        town.make_it_a_test()
         self.town, self.me, self.last_name = town, None, ""
         self.done, self.best = [], 0
 

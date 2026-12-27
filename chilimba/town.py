@@ -14,6 +14,7 @@ class Town:
     def __init__(self, brain=None, pace=0.0, brief=False):
         self.world, self.school = World(), SCHOOL
         self.net = Network(self.world)
+        self.testing = False
         self.brain = ScriptedBrain()        # the warm-up always uses plain rules
         self.agents = {}
         self._pupils, self.latest_payment = 0, None
@@ -93,6 +94,18 @@ class Town:
             self.net.note("Network", "A person needs to finish this case", why=str(reason),
                           tone="human")
         return case
+
+    def make_it_a_test(self):
+        """For attacks. Mutale follows the network's plain rules, such as "small cases go to newcomers",
+        so the bad agent always gets its chance. It also saves free AI questions."""
+        self.advocate.brain, self.testing = ScriptedBrain(), True
+
+    def ai_status(self):
+        """Which AI runs each agent right now, for the page."""
+        status = self.brain.status()
+        if status and self.testing:
+            status["agents"]["Mutale"], status["covering"] = "rules", ""
+        return status
 
     def give_new_key(self, name):
         """What a person does after a key is stolen."""
