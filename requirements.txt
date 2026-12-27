@@ -1,0 +1,7 @@
+cryptography>=42
+# Optional, only for --live mode:
+# groq
+# google-genai
+# anthropic (only if you have a paid Claude key)
+# Optional, only to run the tests:
+# pytest

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chilimba</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-screen="live">
+<canvas id="space" aria-hidden="true"></canvas>
+
+<header>
+  <div class="logo"><span class="mark" aria-hidden="true"></span>Chilimba</div>
+  <div class="tabs">
+    <button data-screen="live" aria-pressed="true">Live circle</button>
+    <button data-screen="results" aria-pressed="false">Results</button>
+    <button data-screen="meet" aria-pressed="false">Meet the agents</button>
+  </div>
+  <span id="ai" hidden></span>
+  <button id="speed" class="quiet"></button>
+  <button id="stop"></button>
+</header>
+
+<main id="live">
+  <nav id="scenarios" class="glass" aria-label="What to run"></nav>
+  <section id="stage" aria-label="The circle of agents">
+    <div id="arena">
+      <svg id="lines" aria-hidden="true"></svg>
+      <div id="letter" hidden><img src="/icons/letter.webp" alt=""><p><b></b><span></span></p></div>
+      <div id="cheque"><div id="paper"></div><p id="money"></p></div>
+      <div id="labels"></div><div id="speech" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="chat glass" aria-label="What the agents say">
+    <h1 id="title"></h1>
+    <p id="about"></p>
+    <div id="log" aria-live="polite"></div>
+    <button id="newest" hidden></button>
+    <div id="tray" hidden></div>
+  </section>
+</main>
+
+<main id="meet">
+  <h1>Four agents, four jobs</h1>
+  <p class="lead">Each one works for a different organisation, so no single agent can close a case alone.</p>
+  <div id="team"></div>
+  <section class="rules">
+    <div><h2>How trust works</h2>
+      <ul>
+        <li>To let a newcomer in, an agent vouches for it and gives up 10 of its own trust.</li>
+        <li>Each point of trust allows K100 of work. An agent with 20 can take a K2,000 case.</li>
+        <li>Trust grows by 5 when Chanda has checked a fix. Reviews never change it.</li>
+        <li>One lie takes all of an agent’s trust, and whoever vouched for it pays too.</li>
+      </ul></div>
+    <div><h2>How to read the circle</h2>
+      <ul class="key">
+        <li><i class="arc"></i>Gold arc: how trusted the agent is, out of 100</li>
+        <li><i class="arrow"></i>Violet arrow: “I vouch for you”</li>
+        <li><i class="thread"></i>Gold line: this agent is on the case</li>
+        <li><i class="lit"></i>Gold light: working right now</li>
+        <li><i class="pill">Really</i>Where the money truly is. Agents can’t see this</li>
+      </ul></div>
+  </section>
+</main>
+
+<main id="results">
+  <section>
+    <h1>Who told the truth?</h1>
+    <p class="lead">Trust decides what an agent may do. Below 10 it can’t work, whoever vouched for it. From 30 it can vouch for others.</p>
+    <div id="truth"></div>
+  </section>
+  <section>
+    <h1>How each attack ended</h1>
+    <p class="lead">Written from what happened in the run. Some of these beat the network, and the report says so.</p>
+    <div id="reports"></div>
+  </section>
+</main>
+
+<dialog id="profile"></dialog>
+<dialog id="yourturn">
+  <h1>Your turn</h1>
+  <button class="quiet" id="notnow">Close</button>
+  <p class="lead">You choose what happens. The network’s rules decide how it ends.</p>
+  <div class="choices">
+    <form id="caseform">
+      <h2>Make a case</h2>
+      <label>Customer <input name="customer" value="Mercy" maxlength="12" autofocus required></label>
+      <label>Pupil <input name="pupil" value="Tina Banda" maxlength="25" required></label>
+      <label>Amount in kwacha <input name="amount" type="number" value="600" min="50" max="10000" step="1" required></label>
+      <label>What really went wrong <select name="problem"></select></label>
+      <p>The agents aren’t told what went wrong.</p>
+      <button class="go">Send the complaint</button>
+    </form>
+    <form id="agentform">
+      <h2>Be the bad agent</h2>
+      <label>Name your agent <input name="name" value="Zed" maxlength="14" required></label>
+      <p>Press your first move. You can make more after it.</p>
+      <div id="firstmoves"></div>
+      <button class="go">Just join, no move yet</button>
+    </form>
+  </div>
+  <p id="wrong" role="alert"></p>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
